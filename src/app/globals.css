@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+/* Lights off: plum water, wasabi light and one persimmon lamp. */
+:root {
+  --room: #30112d;
+  --room-deep: #220a20;
+  --lit: #64294f;
+  --lamp: #ff6b2c;
+  --on-lamp: #220a20;
+  --paper: #edf1cc;
+  --dim: #bcc18c;
+  --flood: #b9cc4c;
+  --on-flood: #220a20;
+  --tide: #ffa08a;
+  --beam: #fffbe9;
+  --on-beam: #220a20;
+  /* Text on a button once it has filled with light. */
+  --on-fill: #220a20;
+  --strip-ink: #220a20;
+  --strip-light: #edf1cc;
+  --strip-second: #220a20;
+  --strip-dark: #220a20;
+  --water: #1d6f70;
+  color-scheme: dark;
+}
+
+/* Lights on: pale olive paper, salmon and plum ink. */
+:root[data-lights="on"] {
+  --room: #e6e9c9;
+  --room-deep: #d6dbae;
+  --lit: #b7be8a;
+  --lamp: #a82e06;
+  --on-lamp: #fffbe9;
+  --paper: #30112d;
+  --dim: #5f435b;
+  --flood: #ffb09b;
+  --on-flood: #30112d;
+  --tide: #c3d25e;
+  --beam: #fffbe9;
+  --on-beam: #30112d;
+  --on-fill: #fffbe9;
+  --strip-ink: #30112d;
+  --strip-light: #f4f6dc;
+  --strip-second: #30112d;
+  --strip-dark: #30112d;
+  --water: #9ec29e;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-room: var(--room);
+  --color-room-deep: var(--room-deep);
+  --color-lit: var(--lit);
+  --color-lamp: var(--lamp);
+  --color-on-lamp: var(--on-lamp);
+  --color-paper: var(--paper);
+  --color-dim: var(--dim);
+  --color-flood: var(--flood);
+  --color-on-flood: var(--on-flood);
+  --color-tide: var(--tide);
+  --color-beam: var(--beam);
+  --color-on-beam: var(--on-beam);
+  --font-display: var(--font-anybody), "Arial Black", sans-serif;
+  --font-body: var(--font-familjen), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--room);
+    scrollbar-color: var(--lamp) var(--room-deep);
+  }
+  body {
+    background: var(--room);
+    color: var(--paper);
+    font-family: var(--font-body);
+    font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+    line-height: 1.5;
+    transition: background-color 0.3s, color 0.3s;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--beam);
+    color: var(--on-beam);
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  .gutter { padding-inline: clamp(1.25rem, 4vw, 4.5rem); }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 850;
+    font-stretch: 130%;
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+  }
+  .title { font-size: clamp(2rem, max(min(10.4vw, 2.6rem), 9.2vw), 10rem); }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-thickness 0.2s;
+  }
+  .link:hover { text-decoration-thickness: 4px; }
+
+  /* Buttons fill from wherever the pointer entered. */
+  .btn {
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.7rem 1.6rem;
+    overflow: hidden;
+    border: 2px solid currentColor;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    transition: color 0.25s;
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: var(--mx);
+    top: var(--my);
+    width: 0;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--beam);
+    transform: translate(-50%, -50%);
+    transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn:hover, .btn:focus-visible { color: var(--on-beam); }
+  .btn:hover::before, .btn:focus-visible::before { width: 260%; }
+  .btn-solid {
+    background: var(--paper);
+    border-color: var(--paper);
+    color: var(--room);
+  }
+  [data-lights="on"] .btn:hover, [data-lights="on"] .btn:focus-visible { color: var(--on-lamp); }
+  [data-lights="on"] .btn::before { background: var(--lamp); }
+
+  /* A placeholder: film that has not been exposed yet. */
+  .slot {
+    display: inline;
+    padding: 0.05em 0.35em;
+    border: 1.5px dashed currentColor;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    opacity: 0.82;
+    font-weight: inherit;
+  }
+
+  /* Text that comes up like a print when the film moves to a new frame. */
+  .develop { animation: develop 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  @keyframes develop {
+    from { opacity: 0; transform: translateY(0.5rem); }
+  }
+
+  /* Ink that only shows under the white light. JS sets --lx/--ly. */
+  .latent {
+    --lx: -999px;
+    --ly: -999px;
+    color: var(--beam);
+    -webkit-mask-image: radial-gradient(circle 340px at var(--lx) var(--ly), #000 55%, transparent 100%);
+    mask-image: radial-gradient(circle 340px at var(--lx) var(--ly), #000 55%, transparent 100%);
+  }
+  [data-lights="on"] .latent { color: var(--lamp); }
+  /* No cursor to hunt with on a touch screen, so the ink simply shows. */
+  @media (hover: none) {
+    .latent { -webkit-mask-image: none; mask-image: none; }
+  }
+
+  /* Film grain over the whole room. */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.16;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Contact sheet. Under the loupe the same markup is lit by white light. */
+:root {
+  --film: #220a20;
+  --film-ink: #ffa35c;
+  --film-pic: #64294f;
+  --film-text: #f4f6dc;
+  --sheet-bg: var(--flood);
+  --pencil: #ffa08a;
+}
+.loupe {
+  --film: #1c1a10;
+  --film-ink: #d9e58a;
+  --film-pic: #f6f4e2;
+  --film-text: #220a20;
+  --sheet-bg: #fffdf2;
+  --pencil: #e2480c;
+}
+:root[data-lights="on"] {
+  --film: #30112d;
+  --film-ink: #ffb27a;
+  --film-pic: #f4f6dc;
+  --film-text: #30112d;
+  --pencil: #d1440e;
+}
+
+/* The game keeps its own colours whatever the lights are doing. */
+.game-go { border-color: #220a20; background: #220a20; color: #edf1cc; }
+.game-back { border-color: #220a20; background: transparent; color: #220a20; }
+.btn.game-go::before, .btn.game-back::before { display: none; }
+.btn.game-go:focus-visible, [data-lights="on"] .btn.game-go:focus-visible { color: #edf1cc; }
+.btn.game-back:focus-visible, [data-lights="on"] .btn.game-back:focus-visible { color: #220a20; }
+.game-go:focus-visible, .game-back:focus-visible { outline-color: #220a20; }
+@media (hover: hover) {
+  .btn.btn.game-go:hover, [data-lights="on"] .btn.game-go:hover { border-color: #ff6b2c; background: #ff6b2c; color: #220a20; }
+  .btn.btn.game-back:hover, [data-lights="on"] .btn.game-back:hover { border-color: #220a20; background: #220a20; color: #edf1cc; }
+}
+
+/* Words that stand in front of a sky: light at dusk, dark by day, with a soft shade behind them. */
+/* The menu has no strip of its own. It takes the ink of the page under it, and whatever scrolls past fades into that page's colour. */
+.bar { --veil: var(--room); color: var(--paper); }
+.bar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 5.25rem;
+  background: var(--veil);
+  mask-image: linear-gradient(#000 52%, rgb(0 0 0 / 0.86) 64%, rgb(0 0 0 / 0.4) 81%, transparent);
+  pointer-events: none;
+  transition: background-color 0.3s, opacity 0.3s;
+}
+.bar[data-bare]::before { opacity: 0; }
+.bar[data-bare][data-tone="sky"]::before { opacity: 0.35; }
+.bar[data-tone="deep"] { --veil: var(--room-deep); }
+.bar[data-tone="flood"] { --veil: var(--flood); color: var(--on-flood); }
+.bar[data-tone="tide"] { --veil: var(--tide); color: var(--on-flood); }
+.bar[data-tone="sky"] { --sky: #56293a; --sea: #1e454e; --veil: color-mix(in srgb, var(--sea) calc(var(--depth) * 100%), var(--sky)); color: #fffbe9; }
+[data-lights="on"] .bar[data-tone="sky"] { --sky: #dfe4d9; --sea: #aabf9c; color: #220a20; }
+/* The same water the scenes behind these two draw. */
+.bar[data-tone="fall"] { --veil: color-mix(in srgb, var(--water) 22%, var(--room-deep)); }
+.bar[data-tone="water"] { --veil: color-mix(in srgb, var(--water) calc((1 - var(--depth)) * (1 - var(--depth)) * 62%), var(--room-deep)); }
+
+.over-sky { --sky-ink: #fffbe9; --sky-fill: #220a20; color: var(--sky-ink); }
+[data-lights="on"] .over-sky, [data-lights="on"].over-sky { --sky-ink: #220a20; --sky-fill: #fffbe9; }
+.sky-shade { background: linear-gradient(to right, rgb(34 10 32 / 0.78), rgb(34 10 32 / 0.62) 42%, transparent 66%), linear-gradient(to bottom, rgb(34 10 32 / 0.5), transparent 16%); }
+[data-lights="on"] .sky-shade { background: linear-gradient(to right, rgb(238 241 225 / 0.78), rgb(238 241 225 / 0.62) 42%, transparent 66%), linear-gradient(to bottom, rgb(238 241 225 / 0.6), transparent 16%); }
+/* While playing only the counters along the top need help. */
+.sky-top { background: linear-gradient(to bottom, rgb(34 10 32 / 0.72), rgb(34 10 32 / 0.34) 14%, transparent 27%); }
+[data-lights="on"] .sky-top { background: linear-gradient(to bottom, rgb(238 241 225 / 0.72), rgb(238 241 225 / 0.34) 14%, transparent 27%); }
+.sky-link { border-color: var(--sky-ink); background: color-mix(in srgb, var(--sky-fill) 62%, transparent); color: var(--sky-ink); }
+.btn.sky-link::before { display: none; }
+.btn.sky-link:focus-visible, [data-lights="on"] .btn.sky-link:focus-visible { color: var(--sky-ink); }
+.sky-link:focus-visible { outline-color: var(--sky-ink); }
+@media (hover: hover) {
+  .btn.btn.sky-link:hover, [data-lights="on"] .btn.sky-link:hover { background: var(--sky-ink); color: var(--sky-fill); }
+}
+
+/* The start page: words on the left, the portrait on the right half, running past the middle to dissolve there. */
+.start { display: grid; min-height: max(100svh, 20rem); overflow: hidden; }
+.start-words { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; width: 50%; padding: 5rem 0 clamp(1.5rem, 9svh, 6rem) clamp(1.25rem, 4vw, 5rem); pointer-events: none; }
+.start-words > .display { font-size: clamp(1.5rem, min(3.7vw, 8.4svh), 5.4rem); line-height: 1.05; }
+.start-note { margin-top: clamp(0.8rem, 3svh, 1.8rem); max-width: 34ch; font-size: clamp(1.05rem, min(1.5vw, 4svh), 1.7rem); line-height: 1.25; font-weight: 600; }
+.start-words > .btn { margin-top: clamp(0.9rem, 4svh, 2.4rem); pointer-events: auto; }
+.portrait { position: absolute; inset: 0 0 0 auto; width: 64%; pointer-events: none; }
+.portrait > button { position: absolute; inset: 0 0 0 auto; width: 76%; touch-action: pan-y; pointer-events: auto; outline-offset: -8px; }
+.portrait > img { position: absolute; right: 0; bottom: 0; width: 100%; height: calc(100% - 40px); object-fit: cover; object-position: 50% 0; mask-image: linear-gradient(to right, transparent 12%, #000 42%); }
+@media (max-aspect-ratio: 1/1) {
+  .start { grid-template-rows: auto minmax(20rem, 1fr); }
+  .start-words { grid-row: 1; width: auto; justify-content: flex-start; padding: 5.25rem 1.25rem 0; }
+  .start-words > .display { font-size: clamp(1.6rem, 7.6vw, 3.6rem); }
+  .portrait { position: relative; grid-row: 2; inset: auto; width: 100%; }
+  .portrait > button { width: 100%; }
+  .portrait > img { height: 100%; mask-image: none; }
+}
+
+@media (max-height: 30rem) and (min-aspect-ratio: 1/1) {
+  .start-words { padding-top: 3.75rem; padding-bottom: 0.9rem; }
+  .start-note { margin-top: 0.6rem; line-height: 1.15; }
+  .start-words > .btn { margin-top: 0.7rem; }
+}
+
+/* The name of a stretch of river comes up, stays long enough to read, and goes. */
+.reach-sign { animation: reach-sign 4.6s both cubic-bezier(0.2, 0.7, 0.2, 1); color: #fffbe9; text-shadow: 0 1px 22px rgb(34 10 32 / 0.9), 0 0 6px rgb(34 10 32 / 0.8), 0 0 2px #220a20; }
+@keyframes reach-sign { 0% { opacity: 0; translate: 0 1.2rem; } 12%, 76% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .reach-sign { animation: none; } }
+
+/* No lamp and no ring over the river while someone is steering. */
+[data-sailing] .lamp { visibility: hidden; }
+
+/* On a tall, narrow screen the words sit right in front of the sun, so the shade comes from above. */
+@media (max-aspect-ratio: 1/1) {
+  .sky-shade { background: linear-gradient(to bottom, rgb(34 10 32 / 0.74), rgb(34 10 32 / 0.64) 45%, rgb(34 10 32 / 0.64)); }
+  [data-lights="on"] .sky-shade { background: linear-gradient(to bottom, rgb(238 241 225 / 0.74), rgb(238 241 225 / 0.64) 45%, rgb(238 241 225 / 0.64)); }
+}
+/* A phone on its side: the words reach the sun, so the shade reaches further across. */
+@media (max-height: 30rem) and (min-aspect-ratio: 1/1) {
+  .sky-shade { background: linear-gradient(to right, rgb(34 10 32 / 0.8), rgb(34 10 32 / 0.66) 56%, transparent 84%); }
+  [data-lights="on"] .sky-shade { background: linear-gradient(to right, rgb(238 241 225 / 0.8), rgb(238 241 225 / 0.66) 56%, transparent 84%); }
+}
