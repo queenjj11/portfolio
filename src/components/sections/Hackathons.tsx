@@ -113,7 +113,7 @@ function Screen({ h }: { h: Hackathon }) {
           </>
         )}
       </div>
-      {h.caption && <figcaption className="relative mt-3 text-dim">{h.caption}</figcaption>}
+      {h.caption && <figcaption className={`relative mt-3 text-dim ${playing ? "invisible" : ""}`}>{h.caption}</figcaption>}
     </figure>
   );
 }

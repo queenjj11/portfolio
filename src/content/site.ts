@@ -221,12 +221,13 @@ export const hackathons: Hackathon[] = [
       "Chandrayaan-2’s cameras see the Moon at very different scales, from about 0.3 to 80 metres per pixel, and under changing light. The challenge, problem statement 26166, is to match the same terrain across them.",
     solution:
       "A deep learning pipeline with its own ResNet-18 encoder for each sensor. Contrastive learning maps all three into one shared space, then RANSAC works out how the images line up. It registered 82.25% of 2,000 cases in a controlled synthetic benchmark.",
-    team: "I worked on the literature research, in a team of six called AquaIcons. The paper on it, which I co-authored, is accepted at ICAAIC 2027.",
+    team: "I worked on the literature research, in a team of six called AquaIcons. The video opens with all of us. The paper on it, which I co-authored, is accepted at ICAAIC 2027.",
     tech: ["PyTorch", "ResNet-18", "Contrastive learning", "RANSAC", "Chandrayaan-2 data"],
     image: "/hackathons/trinetra.jpg",
     alt: "Two views of the same cratered ground, one sharp and one coarse, with lines joining matching craters and a few false matches in red",
     caption: "Illustration of the matching task",
     github: "https://github.com/sehersiddiqui/SIH-26166-ISRO-Chandrayaan-DL-Model",
+    video: { id: "fNA74jkjyA0", length: "3:57" },
     bullets: [
       "Ranked 1st in the branch in MPSTME’s internal selection round (college level), in a team of six.",
       "Researched the literature on matching lunar terrain across three Chandrayaan-2 sensors of very different scale.",
