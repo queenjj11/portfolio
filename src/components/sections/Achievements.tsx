@@ -86,9 +86,9 @@ function Sheet() {
             <h3 className="text-base">{group.strip}</h3>
             <span aria-hidden>Safelight 5063</span>
           </div>
-          <ul className="grid grid-cols-1 gap-2.5 px-4 py-2 min-[480px]:grid-cols-2 md:px-6 lg:grid-cols-4">
+          <ul className={`grid grid-cols-1 gap-2.5 px-4 py-2 min-[480px]:grid-cols-2 md:px-6 ${group.items.length === 5 ? "lg:grid-cols-5 lg:max-xl:*:aspect-auto" : "lg:grid-cols-4"}`}>
             {group.items.map((a, i) => (
-              <li key={i} className="relative flex aspect-[3/2] flex-col justify-between bg-[var(--film-pic)] p-4 text-[var(--film-text)] max-[479px]:aspect-[3/1]">
+              <li key={i} className="relative flex aspect-[3/2] flex-col justify-between bg-[var(--film-pic)] p-4 text-[var(--film-text)] max-[479px]:aspect-[3/1] min-[480px]:max-lg:last:odd:col-span-2 min-[480px]:max-lg:last:odd:aspect-[3/1]">
                 <p className="font-display text-[clamp(1.05rem,1.55vw,1.75rem)] leading-[1.05] font-extrabold">
                   {a.url ? (
                     <a href={a.url} target="_blank" rel="noreferrer" className="link after:absolute after:inset-0">{plain(a.title)}</a>

@@ -311,7 +311,7 @@ export const skillGroups: SkillGroup[] = [
   { name: "Tools", skills: ["Git", "GitHub Actions", "Playwright", "Claude Code", "JetBrains AI Assistant"] },
 ];
 
-/* ── Achievements: strips of four on one contact sheet ─────── */
+/* ── Achievements: strips of four or five on one contact sheet ─────── */
 
 export type Achievement = {
   title: Text;
@@ -340,6 +340,7 @@ export const achievements: { strip: string; items: Achievement[] }[] = [
       { title: "School diploma, Student Council", issuer: "Thakur Public School", year: "2022" },
       { title: "AI-Assisted Programming, 99.95%", issuer: "JetBrains", year: "2026" },
       { title: "Construct Stock Market Indices", issuer: "Coursera", year: "2026" },
+      { title: "Cyber Cypher 5.0, 18-hour hackathon", issuer: "Participant, Taqneeq 18.0", year: "2026", url: "/certificates/cyber-cypher-5.webp" },
     ],
   },
 ];
@@ -407,6 +408,7 @@ export const resume = {
   certificates: [
     "AI-Assisted Programming, JetBrains, Oct 2026 (grade 99.95%, ID KR3DPPF4M17O)",
     "Construct Stock Market Indices, Coursera, Aug 2026 (ID XJTKMKQ392Y9)",
+    "Cyber Cypher 5.0, participation, 18-hour hackathon at Taqneeq 18.0, NMIMS MPSTME, 31 Jan to 1 Feb 2026",
   ],
 };
 
